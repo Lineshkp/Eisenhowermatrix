@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eisenhower Matrix — Priority Planner</title>
+    <meta name="description"
+        content="A beautiful, interactive Eisenhower Matrix to prioritize your tasks by urgency and importance." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">
+                    <h1>Eisenhower Matrix</h1>
+                    <p>Focus on what truly matters</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill" id="stat-total">
+                    <span class="stat-dot all"></span>
+                    <span id="count-total">0</span> Tasks
+                </div>
+                <div class="stat-pill" id="stat-done">
+                    <span class="stat-dot done"></span>
+                    <span id="count-done">0</span> Done
+                </div>
+                <button class="btn-clear" id="btn-clear-done" title="Clear completed tasks">🗑 Clear Done</button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </header>
+
+    <!-- Matrix Legend -->
+    <div class="matrix-legend">
+        <div class="legend-axis legend-y">
+            <span class="axis-label">IMPORTANT</span>
+            <div class="axis-arrow up">▲</div>
+            <div class="axis-arrow down">▼</div>
+            <div class="axis-spacer"></div>
+            <span class="axis-label axis-label-bottom">NOT IMPORTANT</span>
+        </div>
+        <div class="matrix-area">
+            <div class="axis-x-wrap">
+                <span class="axis-label">URGENT</span>
+                <div class="axis-line"></div>
+                <span class="axis-label">NOT URGENT</span>
+            </div>
+
+            <!-- Grid -->
+            <div class="matrix-grid" id="matrix-grid">
+
+                <!-- Q1: Do First -->
+                <div class="quadrant" id="q1" data-quadrant="q1" ondragover="handleDragOver(event)"
+                    ondrop="handleDrop(event, 'q1')">
+                    <div class="quadrant-header q1-header">
+                        <div class="q-badge q1-badge">Q1</div>
+                        <div class="q-title-wrap">
+                            <h2 class="q-title">Do First</h2>
+                            <p class="q-subtitle">Urgent &amp; Important</p>
+                        </div>
+                        <div class="q-icon">🔥</div>
+                        <div class="q-count" id="q1-count">0</div>
+                    </div>
+                    <div class="task-list" id="q1-list"></div>
+                    <button class="add-task-btn" id="add-q1" onclick="openModal('q1')">
+                        <span class="plus-icon">+</span> Add Task
+                    </button>
+                </div>
+
+                <!-- Q2: Schedule -->
+                <div class="quadrant" id="q2" data-quadrant="q2" ondragover="handleDragOver(event)"
+                    ondrop="handleDrop(event, 'q2')">
+                    <div class="quadrant-header q2-header">
+                        <div class="q-badge q2-badge">Q2</div>
+                        <div class="q-title-wrap">
+                            <h2 class="q-title">Schedule</h2>
+                            <p class="q-subtitle">Not Urgent &amp; Important</p>
+                        </div>
+                        <div class="q-icon">📅</div>
+                        <div class="q-count" id="q2-count">0</div>
+                    </div>
+                    <div class="task-list" id="q2-list"></div>
+                    <button class="add-task-btn" id="add-q2" onclick="openModal('q2')">
+                        <span class="plus-icon">+</span> Add Task
+                    </button>
+                </div>
+
+                <!-- Q3: Delegate -->
+                <div class="quadrant" id="q3" data-quadrant="q3" ondragover="handleDragOver(event)"
+                    ondrop="handleDrop(event, 'q3')">
+                    <div class="quadrant-header q3-header">
+                        <div class="q-badge q3-badge">Q3</div>
+                        <div class="q-title-wrap">
+                            <h2 class="q-title">Delegate</h2>
+                            <p class="q-subtitle">Urgent &amp; Not Important</p>
+                        </div>
+                        <div class="q-icon">🤝</div>
+                        <div class="q-count" id="q3-count">0</div>
+                    </div>
+                    <div class="task-list" id="q3-list"></div>
+                    <button class="add-task-btn" id="add-q3" onclick="openModal('q3')">
+                        <span class="plus-icon">+</span> Add Task
+                    </button>
+                </div>
+
+                <!-- Q4: Eliminate -->
+                <div class="quadrant" id="q4" data-quadrant="q4" ondragover="handleDragOver(event)"
+                    ondrop="handleDrop(event, 'q4')">
+                    <div class="quadrant-header q4-header">
+                        <div class="q-badge q4-badge">Q4</div>
+                        <div class="q-title-wrap">
+                            <h2 class="q-title">Eliminate</h2>
+                            <p class="q-subtitle">Not Urgent &amp; Not Important</p>
+                        </div>
+                        <div class="q-icon">🗑️</div>
+                        <div class="q-count" id="q4-count">0</div>
+                    </div>
+                    <div class="task-list" id="q4-list"></div>
+                    <button class="add-task-btn" id="add-q4" onclick="openModal('q4')">
+                        <span class="plus-icon">+</span> Add Task
+                    </button>
+                </div>
+
+            </div><!-- end matrix-grid -->
+        </div><!-- end matrix-area -->
+    </div><!-- end matrix-legend -->
+
+    <!-- Add/Edit Task Modal -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+        <div class="modal" id="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-header">
+                <div class="modal-icon" id="modal-icon">🔥</div>
+                <div>
+                    <h3 class="modal-title" id="modal-title">Add Task</h3>
+                    <p class="modal-subtitle" id="modal-subtitle">Do First — Urgent &amp; Important</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="task-input" class="form-label">Task Title <span class="required">*</span></label>
+                <input type="text" id="task-input" class="form-input" placeholder="What needs to be done?"
+                    maxlength="120" />
+                <div class="char-count"><span id="char-count">0</span>/120</div>
+            </div>
+
+            <div class="form-group">
+                <label for="task-notes" class="form-label">Notes <span class="optional">(optional)</span></label>
+                <textarea id="task-notes" class="form-textarea" placeholder="Add any details or context..." rows="3"
+                    maxlength="300"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="task-due" class="form-label">Due Date</label>
+                    <input type="date" id="task-due" class="form-input" />
+                </div>
+                <div class="form-group half">
+                    <label class="form-label">Priority Tag</label>
+                    <div class="tag-group" id="tag-group">
+                        <button class="tag-btn active" data-tag="none" onclick="selectTag(this)">None</button>
+                        <button class="tag-btn" data-tag="high" onclick="selectTag(this)">🔴 High</button>
+                        <button class="tag-btn" data-tag="medium" onclick="selectTag(this)">🟡 Medium</button>
+                        <button class="tag-btn" data-tag="low" onclick="selectTag(this)">🟢 Low</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" id="btn-save-task" onclick="saveTask()">
+                    <span>Save Task</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="modal-overlay" id="confirm-overlay" onclick="closeConfirm()">
+        <div class="modal confirm-modal" onclick="event.stopPropagation()">
+            <div class="confirm-icon">⚠️</div>
+            <h3 class="confirm-title">Delete Task?</h3>
+            <p class="confirm-msg">This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
+                <button class="btn-danger" id="btn-confirm-delete" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
