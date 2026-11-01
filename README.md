@@ -10,10 +10,10 @@ A beautiful, fully interactive **Eisenhower Matrix** task manager built with pur
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/eisenhower-matrix.git
+git clone https://github.com/Lineshkp/Eisenhowermatrix.git
 
 # 2. Open the folder
-cd eisenhower-matrix
+cd Eisenhowermatrix
 
 # 3. Open index.html in your browser
 #    - Double-click index.html, OR
@@ -45,7 +45,7 @@ That's it! ✅ No `npm install`, no build tools, no server required.
 ## 📁 File Structure
 
 ```
-eisenhower-matrix/
+Eisenhowermatrix/
 ├── index.html   ← Main app (open this)
 ├── style.css    ← All styles & animations
 ├── app.js       ← All logic (tasks, drag & drop, storage)
